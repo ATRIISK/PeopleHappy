@@ -246,7 +246,7 @@ cd E:/PeopleHappy
 cp happy_mart/target/happy-mart-0.0.1-SNAPSHOT.jar deploy/backend/app.jar
 mkdir -p deploy/dist && cp -r happy-mart-web/dist/* deploy/dist/
 
-# 可选：带上 200 张演示商品图（见第六节「商品图加载不出来」）
+# 必做：带上 200 张演示商品图（不带则首页商品图全是空白，见第六节「商品图加载不出来」）
 mkdir -p deploy/data/upload && cp -r happy_mart/upload/* deploy/data/upload/
 
 # 打包
@@ -261,13 +261,14 @@ happy-mart-deploy.tar.gz
 ├── .env.example
 ├── sql/
 │   ├── 01-schema.sql        # 8 张表建表（本次新增，仓库原本缺失）
-│   └── 02-init-data.sql     # 8 分类 + 12 商品
+│   ├── 02-init-data.sql     # 8 分类 + 12 商品
+│   └── 03-local-images.sql  # 把商品图外链换成本地图（必做，initdb 自动执行）
 ├── sql-optional/
-│   └── 03-local-images.sql  # 可选：商品图换本地图
+│   └── 03-local-images.sql  # 同上的副本，留给已部署的服务器手动补跑
 ├── backend/
 │   └── app.jar
 ├── dist/                    # 前端产物
-├── data/upload/             # 可选：200 张演示图
+├── data/upload/             # 必做：200 张演示图（挂到容器 /app/upload）
 ├── nginx/
 │   └── baota-site.conf      # 宝塔站点配置参考
 └── DEPLOY.md
