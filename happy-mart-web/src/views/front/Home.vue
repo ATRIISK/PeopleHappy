@@ -34,9 +34,9 @@ const categoryIconMap = {
  * 3 张促销横幅，使用 picsum.photos 占位图
  */
 const banners = [
-  { id: 1, image: 'https://picsum.photos/seed/homebanner1/1400/400', title: '618 年中大促' },
-  { id: 2, image: 'https://picsum.photos/seed/homebanner2/1400/400', title: '新品首发' },
-  { id: 3, image: 'https://picsum.photos/seed/homebanner3/1400/400', title: '品牌特卖' }
+  { id: 1, image: 'https://picsum.photos/seed/homebanner1/1400/400', title: '618 年中大促', kicker: 'MID-YEAR SALE' },
+  { id: 2, image: 'https://picsum.photos/seed/homebanner2/1400/400', title: '新品首发', kicker: 'NEW ARRIVALS' },
+  { id: 3, image: 'https://picsum.photos/seed/homebanner3/1400/400', title: '品牌特卖', kicker: 'BRAND DEALS' }
 ]
 
 /**
@@ -128,7 +128,7 @@ async function reloadHotProducts() {
     <!-- ==================== Banner 轮播区域 ==================== -->
     <section class="banner-section hm-reveal">
       <el-carousel
-        height="360px"
+        height="380px"
         indicator-position="outside"
         arrow="always"
         :interval="4000"
@@ -140,7 +140,7 @@ async function reloadHotProducts() {
                 <span class="hero-status__dot"></span>
                 <span>今日精选 · 限时好价</span>
               </div>
-              <span class="hero-kicker">HAPPY MART · 全品类自营</span>
+              <span class="hero-kicker">{{ banner.kicker }}</span>
               <h1>{{ banner.title }}</h1>
               <p>把日常所需，一次买齐。<br>手机数码到食品生鲜，热门好物安心选。</p>
               <router-link to="/products" class="hero-cta hm-sweep">
@@ -184,7 +184,7 @@ async function reloadHotProducts() {
           @click="goToCategory(cat.id)"
         >
           <div class="category-icon">
-            <el-icon :size="28">
+            <el-icon :size="22">
               <component :is="categoryIconMap[cat.name]" />
             </el-icon>
           </div>
@@ -251,13 +251,7 @@ async function reloadHotProducts() {
               <span class="hm-product-card__orig">¥{{ product.originalPrice.toFixed(2) }}</span>
             </div>
             <div class="hm-product-card__meta">
-              <el-rate
-                :model-value="product.rating"
-                disabled
-                show-score
-                text-color="var(--hm-warning)"
-                score-template="{value}"
-              />
+              <span class="meta-rating">★ {{ product.rating }}</span>
               <span>已售 {{ product.sales }}</span>
             </div>
           </div>
@@ -272,9 +266,9 @@ async function reloadHotProducts() {
   min-width: 0;
 }
 
-/* ==================== 主视觉轮播 ==================== */
+/* ==================== 主视觉：深空夜蓝展示框 ==================== */
 .banner-section {
-  margin-bottom: var(--hm-space-2);
+  margin-bottom: var(--hm-space-4);
 }
 .banner-item {
   position: relative;
@@ -283,33 +277,26 @@ async function reloadHotProducts() {
   display: flex;
   align-items: center;
   gap: var(--hm-space-10);
-  padding: 34px 64px 40px;
+  padding: 40px 64px 44px;
   overflow: hidden;
-  border: 1px solid #f3d9c5;
-  border-radius: 24px;
-  background: linear-gradient(115deg, #fdeedd 0%, #f9e2cd 58%, #f6e9dc 100%);
+  border-radius: 22px;
+  background:
+    radial-gradient(900px 380px at 88% 8%, rgba(37, 99, 235, 0.28), transparent 62%),
+    radial-gradient(620px 300px at 4% 104%, rgba(56, 189, 248, 0.12), transparent 60%),
+    linear-gradient(125deg, #0b1120 0%, #121c31 52%, #0d1526 100%);
+  box-shadow: var(--hm-shadow-md);
   box-sizing: border-box;
 }
-.banner-item::before,
-.banner-item::after {
+/* 细网格纹理：给深底一点精密感 */
+.banner-item::before {
   content: '';
   position: absolute;
-  border-radius: 50%;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
   pointer-events: none;
-}
-.banner-item::before {
-  width: 300px;
-  height: 300px;
-  right: -100px;
-  top: -150px;
-  border: 55px solid rgba(255, 255, 255, 0.28);
-}
-.banner-item::after {
-  width: 140px;
-  height: 140px;
-  left: 46%;
-  bottom: -100px;
-  background: rgba(255, 255, 255, 0.2);
 }
 .hero-copy {
   position: relative;
@@ -317,92 +304,115 @@ async function reloadHotProducts() {
   flex: 1.1;
   min-width: 0;
 }
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--hm-space-4);
+  padding: 5px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: var(--hm-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.hero-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
 .hero-kicker {
-  display: inline-block;
-  margin-bottom: var(--hm-space-3);
-  color: var(--hm-primary);
-  font-size: var(--hm-font-xs);
+  display: block;
+  margin-bottom: var(--hm-space-2);
+  color: #60a5fa;
+  font-size: 11px;
   font-weight: var(--hm-fw-bold);
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 .hero-copy h1 {
   margin: 0;
-  color: var(--hm-ink-900);
-  font-size: 42px;
-  line-height: 1.2;
-  letter-spacing: 3px;
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 1px;
 }
 .hero-copy p {
   margin: var(--hm-space-4) 0 0;
-  color: var(--hm-ink-500);
+  color: #94a3b8;
   font-size: var(--hm-font-md);
   line-height: 1.9;
 }
 .hero-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--hm-space-3);
+  gap: var(--hm-space-2);
   height: 44px;
-  margin-top: var(--hm-space-5);
+  margin-top: var(--hm-space-6);
   padding: 0 26px;
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-primary);
-  color: #fff;
+  border-radius: var(--hm-radius-md);
+  background: #ffffff;
+  color: var(--hm-ink-900);
   font-size: var(--hm-font-md);
   font-weight: var(--hm-fw-bold);
-  box-shadow: 0 8px 20px rgba(232, 80, 30, 0.24);
   transition: all var(--hm-transition);
 }
 .hero-cta:hover {
-  background: var(--hm-primary-hover);
+  background: #e2e8f0;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(232, 80, 30, 0.3);
 }
+
+/* 主图展台：正放、无倾斜、细边 */
 .hero-visual {
   position: relative;
   z-index: 1;
   flex: 1;
-  height: 250px;
+  height: 270px;
   min-width: 0;
 }
 .hero-image-wrap {
   position: absolute;
   top: 0;
-  right: 34px;
-  width: 250px;
-  height: 250px;
+  right: 24px;
+  width: 270px;
+  height: 270px;
   padding: 8px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 22px 44px rgba(90, 50, 20, 0.16);
-  transform: rotate(2deg);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
 }
 .hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 21px;
+  border-radius: 19px;
 }
 .hero-price-tag {
   position: absolute;
   right: 0;
-  bottom: -8px;
-  min-width: 118px;
+  bottom: -6px;
+  min-width: 124px;
   padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--hm-radius-lg);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--hm-shadow-md);
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.8);
 }
 .hero-price-tag span {
   display: block;
-  color: var(--hm-ink-500);
+  color: #94a3b8;
   font-size: var(--hm-font-xs);
+  letter-spacing: 0.5px;
 }
 .hero-price-tag strong {
   display: block;
   margin-top: 2px;
-  color: var(--hm-primary);
+  color: #ffffff;
   font-size: var(--hm-font-lg);
   font-variant-numeric: tabular-nums;
 }
@@ -415,42 +425,47 @@ async function reloadHotProducts() {
 .hero-placeholder span {
   display: grid;
   place-items: center;
-  width: 180px;
-  height: 180px;
-  border-radius: 40px;
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--hm-primary);
-  font-size: 72px;
+  width: 170px;
+  height: 170px;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #60a5fa;
+  font-size: 64px;
   font-weight: 700;
-  transform: rotate(4deg);
 }
+
+/* 轮播控件 */
 .banner-section :deep(.el-carousel__indicators) {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .banner-section :deep(.el-carousel__button) {
   width: 18px;
-  height: 5px;
+  height: 4px;
   background: var(--hm-ink-300);
   opacity: 1;
+  border-radius: 999px;
 }
 .banner-section :deep(.el-carousel__indicator.is-active .el-carousel__button) {
-  width: 28px;
-  background: var(--hm-primary);
+  width: 30px;
+  background: var(--hm-ink-900);
 }
 .banner-section :deep(.el-carousel__arrow) {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--hm-ink-800);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hm-ink-200);
+  color: var(--hm-ink-700);
   box-shadow: var(--hm-shadow-sm);
 }
 .banner-section :deep(.el-carousel__arrow:hover) {
-  background: var(--hm-primary);
+  background: var(--hm-ink-900);
+  border-color: var(--hm-ink-900);
   color: #fff;
 }
 
 /* ==================== 分类快捷入口 ==================== */
 .category-section,
 .hot-section {
-  margin-bottom: var(--hm-space-6);
+  margin-bottom: var(--hm-space-8);
 }
 .category-grid {
   display: grid;
@@ -463,35 +478,33 @@ async function reloadHotProducts() {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 104px;
+  min-height: 98px;
   padding: var(--hm-space-4) var(--hm-space-2);
-  border: 1px solid var(--hm-ink-100);
+  border: 1px solid var(--hm-ink-200);
   border-radius: var(--hm-radius-lg);
-  background: var(--hm-white);
-  box-shadow: var(--hm-shadow-sm);
+  background: var(--hm-bg-surface);
   cursor: pointer;
   transition: all var(--hm-transition);
 }
 .category-item:hover {
-  border-color: var(--hm-primary-border);
-  background: var(--hm-primary-soft);
-  transform: translateY(-4px);
+  border-color: var(--hm-accent-border);
+  background: var(--hm-bg-surface);
+  transform: translateY(-3px);
   box-shadow: var(--hm-shadow-md);
 }
 .category-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--hm-ink-050);
+  color: var(--hm-ink-700);
   transition: all var(--hm-transition);
 }
 .category-item:hover .category-icon {
-  background: var(--hm-primary);
+  background: var(--hm-accent);
   color: #fff;
-  transform: rotate(-4deg);
 }
 .category-name {
   color: var(--hm-ink-700);
@@ -499,21 +512,27 @@ async function reloadHotProducts() {
   white-space: nowrap;
 }
 
+/* 评分：轻量文本星标，替代厚重 el-rate */
+.meta-rating {
+  color: var(--hm-ink-600);
+  font-weight: var(--hm-fw-medium);
+}
+
 /* ==================== 响应式 ==================== */
 @media (max-width: 1024px) {
   .banner-item {
-    padding: 30px 44px 38px;
+    padding: 34px 44px 38px;
   }
   .hero-copy h1 {
     font-size: 36px;
   }
   .hero-image-wrap {
     right: 10px;
-    width: 220px;
-    height: 220px;
+    width: 230px;
+    height: 230px;
   }
   .hero-visual {
-    height: 230px;
+    height: 240px;
   }
   .category-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -522,10 +541,10 @@ async function reloadHotProducts() {
 
 @media (max-width: 768px) {
   .banner-item {
-    padding: 28px 28px 34px;
+    padding: 30px 28px 34px;
   }
   .hero-copy h1 {
-    font-size: 32px;
+    font-size: 30px;
   }
   .hero-copy p {
     font-size: var(--hm-font-base);
@@ -541,22 +560,18 @@ async function reloadHotProducts() {
 
 @media (max-width: 480px) {
   .banner-section :deep(.el-carousel__container) {
-    height: 310px !important;
+    height: 300px !important;
   }
   .banner-item {
     padding: 26px 22px 30px;
     border-radius: var(--hm-radius-xl);
   }
   .hero-copy h1 {
-    font-size: 28px;
-    letter-spacing: 2px;
+    font-size: 26px;
+    letter-spacing: 0.5px;
   }
   .hero-copy p {
     font-size: var(--hm-font-sm);
-  }
-  .hero-kicker {
-    font-size: 10px;
-    letter-spacing: 1px;
   }
   .hero-cta {
     height: 40px;
@@ -567,241 +582,16 @@ async function reloadHotProducts() {
     gap: var(--hm-space-2);
   }
   .category-item {
-    min-height: 88px;
+    min-height: 86px;
     padding: var(--hm-space-3) 2px;
   }
   .category-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
   .category-name {
     font-size: var(--hm-font-xs);
   }
-}
-
-/* ==================== Codex 深色首页收口 ==================== */
-.banner-item {
-  border-color: var(--hm-ink-100);
-  border-radius: var(--hm-radius-xl);
-  background:
-    radial-gradient(circle at 82% 18%, rgba(139, 233, 176, 0.15), transparent 28%),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(125deg, #0c0f13 0%, #12171c 56%, #0a0c0f 100%);
-  background-size: auto, 34px 34px, 34px 34px, auto;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), var(--hm-shadow-md);
-}
-.banner-item::before {
-  width: 360px;
-  height: 360px;
-  right: -120px;
-  top: -180px;
-  border: 1px solid rgba(139, 233, 176, 0.22);
-  box-shadow: inset 0 0 80px rgba(139, 233, 176, 0.05);
-}
-.banner-item::after {
-  width: 180px;
-  height: 180px;
-  left: 48%;
-  bottom: -140px;
-  background: rgba(109, 200, 232, 0.08);
-  filter: blur(2px);
-}
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: var(--hm-space-4);
-  padding: 5px 10px;
-  border: 1px solid var(--hm-primary-border);
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 1.4px;
-}
-.hero-status__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hm-primary);
-  box-shadow: 0 0 12px var(--hm-primary);
-  animation: hm-soft-pulse 1.8s ease-in-out infinite;
-}
-.hero-kicker {
-  display: block;
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Microsoft YaHei', monospace;
-  letter-spacing: 2px;
-}
-.hero-copy h1 {
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Microsoft YaHei', sans-serif;
-}
-.hero-cta {
-  color: var(--hm-on-primary);
-  box-shadow: 0 8px 28px rgba(139, 233, 176, 0.2);
-}
-.hero-cta:hover {
-  color: var(--hm-on-primary);
-  box-shadow: 0 12px 32px rgba(139, 233, 176, 0.26);
-}
-.hero-image-wrap {
-  background: var(--hm-ink-050);
-  border: 1px solid var(--hm-primary-border);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.46), 0 0 36px rgba(139, 233, 176, 0.08);
-  transform: rotate(1deg);
-}
-.hero-price-tag {
-  border-color: var(--hm-primary-border);
-  background: rgba(8, 10, 13, 0.92);
-  backdrop-filter: blur(12px);
-}
-.hero-price-tag strong {
-  color: var(--hm-primary);
-}
-.hero-placeholder span {
-  border: 1px solid var(--hm-primary-border);
-  background: var(--hm-ink-050);
-}
-.banner-section :deep(.el-carousel__arrow) {
-  background: rgba(8, 10, 13, 0.88);
-  border: 1px solid var(--hm-ink-100);
-  color: var(--hm-primary);
-}
-.banner-section :deep(.el-carousel__arrow:hover) {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.category-item {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  box-shadow: none;
-}
-.category-item:hover {
-  background: var(--hm-bg-raised);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(139, 233, 176, 0.08);
-}
-.category-icon {
-  border: 1px solid var(--hm-primary-border);
-  background: var(--hm-primary-soft);
-}
-.category-item:hover .category-icon {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-status__dot {
-    animation: none;
-  }
-}
-
-/* ==================== 经典灰白电商首页 ==================== */
-.banner-item {
-  border-color: var(--hm-ink-100);
-  border-radius: var(--hm-radius-xl);
-  background:
-    radial-gradient(circle at 88% 18%, rgba(217, 79, 43, 0.1), transparent 28%),
-    linear-gradient(115deg, #fff8f5 0%, #fffdfc 52%, #fafafa 100%);
-  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.06);
-}
-.banner-item::before {
-  width: 320px;
-  height: 320px;
-  right: -110px;
-  top: -170px;
-  border: 1px solid rgba(217, 79, 43, 0.14);
-  box-shadow: none;
-}
-.banner-item::after {
-  width: 160px;
-  height: 160px;
-  left: 48%;
-  bottom: -120px;
-  background: rgba(217, 79, 43, 0.05);
-  filter: none;
-}
-.hero-status {
-  border-color: var(--hm-ink-100);
-  background: var(--hm-bg-surface);
-  color: var(--hm-primary);
-  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  letter-spacing: 1px;
-}
-.hero-status__dot {
-  background: var(--hm-primary);
-  box-shadow: none;
-  animation: none;
-}
-.hero-kicker {
-  color: var(--hm-primary);
-  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  letter-spacing: 1.5px;
-}
-.hero-copy h1 {
-  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  color: var(--hm-ink-900);
-}
-.hero-cta {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  box-shadow: 0 4px 12px rgba(217, 79, 43, 0.2);
-}
-.hero-cta:hover {
-  background: var(--hm-primary-hover);
-  color: var(--hm-on-primary);
-  box-shadow: 0 6px 16px rgba(217, 79, 43, 0.24);
-}
-.hero-image-wrap {
-  background: var(--hm-bg-surface);
-  border: 1px solid var(--hm-ink-100);
-  box-shadow: 0 18px 36px rgba(31, 35, 40, 0.12);
-  transform: rotate(1deg);
-}
-.hero-price-tag {
-  border-color: var(--hm-ink-100);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--hm-shadow-md);
-  backdrop-filter: blur(10px);
-}
-.hero-price-tag strong {
-  color: var(--hm-primary);
-}
-.hero-placeholder span {
-  border: 1px solid var(--hm-ink-100);
-  background: var(--hm-bg-surface);
-  color: var(--hm-primary);
-}
-.banner-section :deep(.el-carousel__arrow) {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--hm-ink-100);
-  color: var(--hm-ink-700);
-}
-.banner-section :deep(.el-carousel__arrow:hover) {
-  background: var(--hm-primary);
-  border-color: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.category-item {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  box-shadow: none;
-}
-.category-item:hover {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-primary-border);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(31, 35, 40, 0.08);
-}
-.category-icon {
-  border: 1px solid var(--hm-primary-border);
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-}
-.category-item:hover .category-icon {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
 }
 </style>

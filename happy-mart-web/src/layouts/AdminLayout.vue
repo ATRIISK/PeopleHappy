@@ -113,13 +113,11 @@ function handleMenuClick() {
   background: var(--hm-bg-page);
 }
 
-/* ---------- 侧边栏 ---------- */
+/* ---------- 侧边栏：深石板 + 钴蓝指示条 ---------- */
 .admin-aside {
   position: relative;
-  background:
-    radial-gradient(circle at 20% 0%, rgba(232, 80, 30, 0.18), transparent 34%),
-    var(--hm-ink-900);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hm-ink-900);
+  border-right: 1px solid var(--hm-ink-800);
   display: flex;
   flex-direction: column;
   transition: width var(--hm-transition), transform var(--hm-transition);
@@ -127,7 +125,7 @@ function handleMenuClick() {
 }
 
 .admin-aside__brand {
-  min-height: 84px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
@@ -140,14 +138,13 @@ function handleMenuClick() {
 .admin-aside__logo {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--hm-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hm-accent);
   color: var(--hm-white);
-  font-size: var(--hm-font-lg);
+  font-size: 15px;
   font-weight: var(--hm-fw-bold);
-  box-shadow: 0 8px 20px rgba(232, 80, 30, 0.28);
 }
 .admin-aside__brand-text {
   display: flex;
@@ -156,16 +153,16 @@ function handleMenuClick() {
 }
 .admin-aside__brand-text strong {
   font-size: var(--hm-font-md);
-  letter-spacing: 1px;
+  letter-spacing: 0.3px;
 }
 .admin-aside__brand-text small {
   color: var(--hm-ink-400);
   font-size: 9px;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.6px;
 }
 .admin-aside__section-label {
   padding: var(--hm-space-5) var(--hm-space-5) var(--hm-space-2);
-  color: var(--hm-ink-400);
+  color: var(--hm-ink-500);
   font-size: 10px;
   font-weight: var(--hm-fw-medium);
   letter-spacing: 2px;
@@ -175,39 +172,42 @@ function handleMenuClick() {
 .admin-menu {
   border-right: none;
   background: transparent;
-  padding: 0 var(--hm-space-2);
+  padding: 0 var(--hm-space-3);
   --el-menu-bg-color: transparent;
-  --el-menu-text-color: #cdbfb1;
-  --el-menu-active-color: var(--hm-white);
-  --el-menu-hover-bg-color: rgba(255, 255, 255, 0.07);
+  --el-menu-text-color: #94a3b8;
+  --el-menu-active-color: #ffffff;
+  --el-menu-hover-bg-color: rgba(255, 255, 255, 0.06);
 }
 
 .admin-menu :deep(.el-menu-item) {
-  height: 48px;
-  line-height: 48px;
+  height: 44px;
+  line-height: 44px;
   font-size: var(--hm-font-base);
-  margin: var(--hm-space-1) 0;
+  color: #94a3b8;
+  margin: 2px 0;
   padding: 0 var(--hm-space-4) !important;
   border-radius: var(--hm-radius-md);
   transition: background var(--hm-transition), color var(--hm-transition);
 }
 .admin-menu :deep(.el-menu-item .el-icon) {
-  font-size: 18px;
-}
-.admin-menu :deep(.el-menu-item.is-active) {
-  background: var(--hm-primary);
-  font-weight: var(--hm-fw-medium);
-  box-shadow: 0 8px 18px rgba(232, 80, 30, 0.2);
+  font-size: 17px;
 }
 .admin-menu :deep(.el-menu-item:hover) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+.admin-menu :deep(.el-menu-item.is-active) {
   background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: var(--hm-fw-medium);
+  box-shadow: inset 2px 0 0 var(--hm-accent);
 }
 .admin-menu :deep(.el-menu-item.is-active:hover) {
-  background: var(--hm-primary-hover);
+  background: rgba(255, 255, 255, 0.1);
 }
 .admin-menu__text {
   margin-left: var(--hm-space-2);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 .admin-aside__footer {
   display: flex;
@@ -216,15 +216,14 @@ function handleMenuClick() {
   margin: auto var(--hm-space-5) var(--hm-space-5);
   padding-top: var(--hm-space-4);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--hm-ink-400);
+  color: var(--hm-ink-500);
   font-size: var(--hm-font-xs);
 }
 .admin-aside__footer-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--hm-primary);
-  box-shadow: 0 0 0 4px rgba(139, 233, 176, 0.12);
+  background: #34d399;
 }
 
 /* ---------- 主体 ---------- */
@@ -234,12 +233,13 @@ function handleMenuClick() {
 
 .admin-header {
   background: rgba(255, 255, 255, 0.9);
-  border-bottom: 1px solid var(--hm-ink-100);
+  border-bottom: 1px solid var(--hm-ink-200);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--hm-space-6);
-  backdrop-filter: blur(12px);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
 }
 .admin-header__context {
   display: flex;
@@ -249,22 +249,24 @@ function handleMenuClick() {
 .admin-header__context strong {
   color: var(--hm-ink-900);
   font-size: var(--hm-font-md);
+  letter-spacing: -0.1px;
 }
 .admin-header__eyebrow {
   margin-bottom: 4px;
   color: var(--hm-ink-400);
   font-size: 9px;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.8px;
 }
 .admin-header__home {
+  background: var(--hm-bg-surface);
   border-color: var(--hm-ink-200);
   border-radius: var(--hm-radius-md);
   color: var(--hm-ink-700);
 }
 .admin-header__home:hover {
-  border-color: var(--hm-primary-border);
-  color: var(--hm-primary);
-  background: var(--hm-primary-soft);
+  border-color: var(--hm-ink-300);
+  background: var(--hm-bg-subtle);
+  color: var(--hm-ink-900);
 }
 
 .admin-main {
@@ -288,7 +290,7 @@ function handleMenuClick() {
 }
 .admin-mobile-bar__toggle {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--hm-white);
   cursor: pointer;
   padding: var(--hm-space-2);
@@ -300,7 +302,7 @@ function handleMenuClick() {
   justify-content: center;
 }
 .admin-mobile-bar__toggle:hover {
-  background: var(--hm-primary-soft);
+  background: rgba(255, 255, 255, 0.12);
 }
 .admin-mobile-bar__title {
   font-size: var(--hm-font-base);
@@ -345,7 +347,7 @@ function handleMenuClick() {
     display: block;
     position: fixed;
     inset: 52px 0 0 0;
-    background: rgba(36, 29, 23, 0.46);
+    background: rgba(15, 23, 42, 0.4);
     backdrop-filter: blur(2px);
     z-index: calc(var(--hm-z-float) - 1);
   }
@@ -370,148 +372,5 @@ function handleMenuClick() {
   .admin-header__context strong {
     font-size: var(--hm-font-base);
   }
-}
-
-/* ==================== Codex 深色后台收口 ==================== */
-.admin-aside {
-  background:
-    radial-gradient(circle at 20% 0%, rgba(139, 233, 176, 0.1), transparent 34%),
-    #080a0d;
-  border-right-color: var(--hm-ink-100);
-}
-.admin-aside__logo {
-  background: var(--hm-ink-050);
-  color: var(--hm-primary);
-  border: 1px solid var(--hm-primary-border);
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 15px;
-  box-shadow: 0 0 24px rgba(139, 233, 176, 0.12);
-}
-.admin-menu {
-  --el-menu-text-color: var(--hm-ink-500);
-  --el-menu-active-color: var(--hm-primary);
-  --el-menu-hover-bg-color: var(--hm-bg-raised);
-}
-.admin-menu :deep(.el-menu-item.is-active) {
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-  box-shadow: inset 2px 0 0 var(--hm-primary);
-}
-.admin-menu :deep(.el-menu-item.is-active:hover) {
-  background: rgba(139, 233, 176, 0.18);
-}
-.admin-aside__footer-dot {
-  box-shadow: 0 0 0 4px rgba(139, 233, 176, 0.12);
-}
-.admin-header {
-  background: rgba(11, 13, 16, 0.8);
-  border-bottom-color: var(--hm-ink-100);
-}
-.admin-main {
-  background:
-    radial-gradient(circle at 80% -20%, rgba(109, 200, 232, 0.05), transparent 32%),
-    var(--hm-bg-page);
-}
-.admin-mobile-bar {
-  background: #080a0d;
-  color: var(--hm-ink-900);
-  border-bottom: 1px solid var(--hm-ink-100);
-}
-.admin-mobile-bar__toggle:hover {
-  background: var(--hm-primary-soft);
-  border-color: var(--hm-primary-border);
-  color: var(--hm-primary);
-}
-.admin-aside-mask {
-  background: rgba(5, 6, 8, 0.72);
-  backdrop-filter: blur(4px);
-}
-/* ==================== 经典灰白后台 ==================== */
-.admin-layout {
-  background: var(--hm-bg-page);
-}
-.admin-aside {
-  background: var(--hm-ink-050);
-  border-right: 1px solid var(--hm-ink-100);
-}
-.admin-aside__brand {
-  color: var(--hm-ink-900);
-  border-bottom-color: var(--hm-ink-100);
-}
-.admin-aside__logo {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  border: 1px solid var(--hm-primary);
-  box-shadow: none;
-}
-.admin-aside__brand-text small,
-.admin-aside__section-label,
-.admin-aside__footer {
-  color: var(--hm-ink-400);
-}
-.admin-menu {
-  --el-menu-text-color: var(--hm-ink-600);
-  --el-menu-active-color: var(--hm-primary);
-  --el-menu-hover-bg-color: var(--hm-white);
-}
-.admin-menu :deep(.el-menu-item) {
-  color: var(--hm-ink-600);
-}
-.admin-menu :deep(.el-menu-item:hover) {
-  background: var(--hm-white);
-  color: var(--hm-ink-900);
-}
-.admin-menu :deep(.el-menu-item.is-active) {
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-  border: 1px solid var(--hm-primary-border);
-  box-shadow: none;
-}
-.admin-menu :deep(.el-menu-item.is-active:hover) {
-  background: var(--hm-primary-soft);
-}
-.admin-aside__footer {
-  border-top-color: var(--hm-ink-100);
-}
-.admin-aside__footer-dot {
-  background: var(--hm-success);
-  box-shadow: none;
-}
-.admin-header {
-  background: rgba(255, 255, 255, 0.94);
-  border-bottom-color: var(--hm-ink-100);
-}
-.admin-main {
-  background: var(--hm-bg-page);
-}
-.admin-header__context strong {
-  color: var(--hm-ink-900);
-}
-.admin-header__home {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-}
-.admin-header__home:hover {
-  background: var(--hm-bg-subtle);
-  border-color: var(--hm-ink-300);
-  color: var(--hm-ink-900);
-}
-.admin-mobile-bar {
-  background: var(--hm-bg-surface);
-  color: var(--hm-ink-900);
-  border-bottom-color: var(--hm-ink-100);
-}
-.admin-mobile-bar__toggle {
-  background: var(--hm-bg-subtle);
-  border-color: var(--hm-ink-100);
-  color: var(--hm-ink-700);
-}
-.admin-mobile-bar__toggle:hover {
-  background: var(--hm-ink-050);
-  color: var(--hm-ink-900);
-}
-.admin-aside-mask {
-  background: rgba(31, 35, 40, 0.28);
-  backdrop-filter: blur(2px);
 }
 </style>

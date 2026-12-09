@@ -203,19 +203,19 @@ onMounted(() => {
 }
 .stat-card--product {
   background: #fff7ed;
-  border-color: #f5dfca;
+  border-color: #bfdbfe;
 }
 .stat-card--order {
-  background: #f2f7f3;
-  border-color: #dce9df;
+  background: #f0fdfa;
+  border-color: #99f6e4;
 }
 .stat-card--user {
-  background: #f2f6f8;
-  border-color: #dde7eb;
+  background: #eff6ff;
+  border-color: #bfdbfe;
 }
 .stat-card--sales {
   background: #fff0e9;
-  border-color: #f5d6c7;
+  border-color: #bfdbfe;
 }
 .stat-card__top {
   display: flex;
@@ -364,7 +364,7 @@ onMounted(() => {
 .stat-card--sales {
   border-color: var(--hm-ink-100);
   background:
-    linear-gradient(135deg, rgba(139, 233, 176, 0.06), transparent 48%),
+    linear-gradient(135deg, rgba(96, 165, 250, 0.06), transparent 48%),
     var(--hm-bg-surface);
 }
 .stat-icon,

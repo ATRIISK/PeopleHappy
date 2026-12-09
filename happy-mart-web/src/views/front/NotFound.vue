@@ -23,8 +23,8 @@
   box-sizing: border-box;
   padding: 56px 20px;
   background:
-    radial-gradient(circle at 18% 20%, rgba(232, 80, 30, 0.1), transparent 30%),
-    radial-gradient(circle at 82% 80%, rgba(217, 153, 43, 0.1), transparent 32%);
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.1), transparent 30%),
+    radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.1), transparent 32%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,7 +56,7 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  background: linear-gradient(135deg, #f17945, var(--hm-primary) 58%, var(--hm-primary-active));
+  background: linear-gradient(135deg, #60a5fa, var(--hm-primary) 58%, var(--hm-primary-active));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -118,7 +118,7 @@
   min-width: 144px;
   height: 44px;
   border-radius: var(--hm-radius-md);
-  box-shadow: 0 8px 18px rgba(232, 80, 30, 0.2);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
 }
 
 @media (max-width: 1024px) {
@@ -174,8 +174,8 @@
 /* ==================== Codex 深色 404 收口 ==================== */
 .not-found-page {
   background:
-    radial-gradient(circle at 18% 20%, rgba(139, 233, 176, 0.08), transparent 30%),
-    radial-gradient(circle at 82% 80%, rgba(109, 200, 232, 0.06), transparent 32%),
+    radial-gradient(circle at 18% 20%, rgba(96, 165, 250, 0.08), transparent 30%),
+    radial-gradient(circle at 82% 80%, rgba(96, 165, 250, 0.06), transparent 32%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: auto, auto, 32px 32px, 32px 32px;
@@ -192,12 +192,12 @@
 }
 .not-found-btn {
   color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(139, 233, 176, 0.18);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.18);
 }
 /* ==================== 经典灰白 404 ==================== */
 .not-found-page {
   background:
-    radial-gradient(circle at 18% 20%, rgba(217, 79, 43, 0.06), transparent 30%),
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.06), transparent 30%),
     var(--hm-bg-page);
 }
 .not-found-card {
@@ -206,7 +206,7 @@
   box-shadow: var(--hm-shadow-md);
 }
 .not-found-visual h1 {
-  background: linear-gradient(135deg, var(--hm-primary), #e98b70 58%, var(--hm-primary-active));
+  background: linear-gradient(135deg, var(--hm-primary), #93b5f5 58%, var(--hm-primary-active));
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -214,6 +214,6 @@
   background: var(--hm-primary);
   border-color: var(--hm-primary);
   color: var(--hm-on-primary);
-  box-shadow: 0 4px 12px rgba(217, 79, 43, 0.18);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
 }
 </style>

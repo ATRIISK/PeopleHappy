@@ -762,10 +762,10 @@ onMounted(async () => {
 .page-title {
   font-size: 22px;
   font-weight: bold;
-  color: #1a1a2e;
+  color: #0f172a;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid #eef2f6;
 }
 
 /* ==================== 空状态 ==================== */
@@ -788,8 +788,8 @@ onMounted(async () => {
 
 /* 表头行 */
 .table-header {
-  background: #fafafa;
-  border-bottom: 1px solid #e8e8e8;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .table-header th {
@@ -830,23 +830,23 @@ onMounted(async () => {
 
 /* 商品行 */
 .cart-item-row {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #eef2f6;
   transition: background-color 0.2s ease;
 }
 
 /* hover 背景色 */
 .cart-item-row:hover {
-  background-color: #fafafa;
+  background-color: #f8fafc;
 }
 
 /* 已勾选行背景色 */
 .cart-item-row.is-checked {
-  background-color: #f0f9ff;
+  background-color: #eff6ff;
 }
 
 /* 已勾选且 hover */
 .cart-item-row.is-checked:hover {
-  background-color: #e6f4ff;
+  background-color: #dbeafe;
 }
 
 .cart-item-row td {
@@ -897,7 +897,7 @@ onMounted(async () => {
 /* ===== 小计 ===== */
 .subtotal {
   font-size: 15px;
-  color: #e4393c;
+  color: #be123c;
   font-weight: 600;
 }
 
@@ -908,7 +908,7 @@ onMounted(async () => {
   justify-content: space-between;
   padding: 16px 0;
   margin-top: 20px;
-  border-top: 2px solid #f0f0f0;
+  border-top: 2px solid #eef2f6;
 }
 
 /* 左侧操作区 */
@@ -935,7 +935,7 @@ onMounted(async () => {
 .total-amount {
   font-size: 24px;
   font-weight: bold;
-  color: #e4393c;
+  color: #be123c;
   line-height: 1;
 }
 
@@ -959,7 +959,7 @@ onMounted(async () => {
 
 /* 单个地址项（可点击卡片） */
 .addr-select-item {
-  border: 1px solid #e8e8e8;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 12px 16px;
   margin-bottom: 10px;
@@ -969,12 +969,12 @@ onMounted(async () => {
 
 /* 地址项 hover */
 .addr-select-item:hover {
-  border-color: #c0c0c0;
+  border-color: #cbd5e1;
 }
 
 /* 选中的地址项（红色边框 + 浅红背景） */
 .addr-select-item.is-active {
-  border-color: #e4393c;
+  border-color: #be123c;
   background: #fff5f5;
 }
 
@@ -1018,7 +1018,7 @@ onMounted(async () => {
   align-items: center;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid #eef2f6;
 }
 
 /* 弹窗底部左侧（添加新地址等） */
@@ -1181,7 +1181,7 @@ onMounted(async () => {
   border: none;
   background: var(--hm-primary);
   font-size: var(--hm-font-md);
-  box-shadow: 0 8px 20px rgba(232, 80, 30, 0.2);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
 }
 .footer-right .checkout-btn:hover {
   background: var(--hm-primary-hover);
@@ -1207,7 +1207,7 @@ onMounted(async () => {
 .addr-select-item.is-active {
   border-color: var(--hm-primary);
   background: var(--hm-primary-soft);
-  box-shadow: 0 0 0 2px rgba(232, 80, 30, 0.08);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
 }
 .addr-select-item :deep(.el-radio__input.is-checked .el-radio__inner) {
   border-color: var(--hm-primary);
@@ -1326,7 +1326,7 @@ onMounted(async () => {
 }
 .cart-item-row.is-checked,
 .cart-item-row.is-checked:hover {
-  background: rgba(139, 233, 176, 0.07);
+  background: rgba(96, 165, 250, 0.07);
 }
 .subtotal,
 .total-amount {
@@ -1339,14 +1339,14 @@ onMounted(async () => {
 .addr-select-item.is-active {
   border-color: var(--hm-primary-border);
   background: var(--hm-primary-soft);
-  box-shadow: 0 0 0 2px rgba(139, 233, 176, 0.08);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.08);
 }
 .addr-select-item:hover {
   border-color: var(--hm-primary-border);
 }
 .footer-right .checkout-btn {
   color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(139, 233, 176, 0.18);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.18);
 }
 /* ==================== 经典灰白购物车 ==================== */
 .cart-page {
@@ -1393,11 +1393,11 @@ onMounted(async () => {
 .addr-select-item.is-active {
   border-color: var(--hm-primary);
   background: var(--hm-primary-soft);
-  box-shadow: 0 0 0 2px rgba(217, 79, 43, 0.06);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.06);
 }
 .footer-right .checkout-btn {
   background: var(--hm-primary);
   color: var(--hm-on-primary);
-  box-shadow: 0 4px 12px rgba(217, 79, 43, 0.18);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
 }
 </style>

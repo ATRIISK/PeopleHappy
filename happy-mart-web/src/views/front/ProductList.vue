@@ -296,13 +296,7 @@ watch(
                 <span class="hm-product-card__orig">¥{{ product.originalPrice.toFixed(2) }}</span>
               </div>
               <div class="hm-product-card__meta">
-                <el-rate
-                  :model-value="product.rating"
-                  disabled
-                  show-score
-                  text-color="var(--hm-warning)"
-                  score-template="{value}"
-                />
+                <span class="meta-rating">★ {{ product.rating }}</span>
                 <span>已售 {{ product.sales }}</span>
               </div>
             </div>
@@ -332,17 +326,17 @@ watch(
   display: flex;
   gap: var(--hm-space-5);
   align-items: flex-start;
+  animation: hm-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* ==================== 分类侧栏 ==================== */
 .sidebar {
-  width: 218px;
+  width: 220px;
   flex-shrink: 0;
   padding: var(--hm-space-5) var(--hm-space-4);
-  border: 1px solid var(--hm-ink-100);
+  border: 1px solid var(--hm-ink-200);
   border-radius: var(--hm-radius-lg);
-  background: var(--hm-white);
-  box-shadow: var(--hm-shadow-sm);
+  background: var(--hm-bg-surface);
   position: sticky;
   top: calc(var(--hm-header-h) + var(--hm-category-h) + var(--hm-space-4));
 }
@@ -357,9 +351,9 @@ watch(
 }
 .sidebar-title {
   color: var(--hm-ink-900);
-  font-size: var(--hm-font-lg);
+  font-size: var(--hm-font-md);
   font-weight: var(--hm-fw-bold);
-  letter-spacing: 1px;
+  letter-spacing: 0.2px;
 }
 .sidebar-subtitle {
   margin-top: 3px;
@@ -368,33 +362,35 @@ watch(
 }
 .sidebar-mark {
   padding-top: 3px;
-  color: var(--hm-primary-border);
+  color: var(--hm-ink-300);
   font-size: 9px;
   font-weight: var(--hm-fw-bold);
-  letter-spacing: 1px;
+  letter-spacing: 1.4px;
   writing-mode: vertical-rl;
 }
 .sidebar :deep(.el-tree) {
   background: transparent;
   color: var(--hm-ink-600);
-  --el-tree-node-hover-bg-color: var(--hm-primary-soft);
+  --el-tree-node-hover-bg-color: var(--hm-ink-050);
 }
 .sidebar :deep(.el-tree-node__content) {
-  height: 36px;
+  height: 34px;
   margin: 2px 0;
-  border-radius: 10px;
+  border-radius: var(--hm-radius-sm);
+  border: 1px solid transparent;
   transition: all var(--hm-transition);
 }
 .sidebar :deep(.el-tree-node__expand-icon) {
   color: var(--hm-ink-400);
 }
 .sidebar :deep(.el-tree-node.is-current > .el-tree-node__content) {
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
+  background: var(--hm-accent-soft);
+  border-color: var(--hm-accent-border);
+  color: var(--hm-accent);
   font-weight: var(--hm-fw-bold);
 }
 .sidebar :deep(.el-tree-node__content:hover) {
-  color: var(--hm-primary);
+  color: var(--hm-ink-900);
 }
 
 /* ==================== 商品主区域 ==================== */
@@ -408,11 +404,10 @@ watch(
   align-items: center;
   gap: var(--hm-space-4);
   margin-bottom: var(--hm-space-5);
-  padding: 14px 18px;
-  border: 1px solid var(--hm-ink-100);
+  padding: 12px 18px;
+  border: 1px solid var(--hm-ink-200);
   border-radius: var(--hm-radius-lg);
-  background: var(--hm-white);
-  box-shadow: var(--hm-shadow-sm);
+  background: var(--hm-bg-surface);
 }
 .toolbar-info {
   display: flex;
@@ -427,18 +422,23 @@ watch(
   white-space: nowrap;
 }
 .total-info {
-  color: var(--hm-ink-400);
+  color: var(--hm-ink-500);
   font-size: var(--hm-font-sm);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.meta-rating {
+  color: var(--hm-ink-600);
+  font-weight: var(--hm-fw-medium);
 }
 .pagination-wrapper {
   display: flex;
   justify-content: center;
   margin-top: var(--hm-space-8);
-  padding: var(--hm-space-5);
-  border: 1px solid var(--hm-ink-100);
+  padding: var(--hm-space-4);
+  border: 1px solid var(--hm-ink-200);
   border-radius: var(--hm-radius-lg);
-  background: var(--hm-white);
+  background: var(--hm-bg-surface);
   overflow-x: auto;
 }
 
@@ -488,61 +488,5 @@ watch(
   .total-info {
     font-size: var(--hm-font-xs);
   }
-}
-
-/* ==================== Codex 深色商品列表收口 ==================== */
-.product-list-page {
-  animation: hm-reveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.sidebar,
-.toolbar,
-.pagination-wrapper {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  box-shadow: none;
-}
-.sidebar {
-  background:
-    linear-gradient(180deg, rgba(139, 233, 176, 0.025), transparent 22%),
-    var(--hm-bg-surface);
-}
-.sidebar :deep(.el-tree-node__content) {
-  border: 1px solid transparent;
-}
-.sidebar :deep(.el-tree-node.is-current > .el-tree-node__content) {
-  border-color: var(--hm-primary-border);
-  box-shadow: inset 2px 0 0 var(--hm-primary);
-}
-.sidebar-mark {
-  color: var(--hm-primary);
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-}
-.toolbar {
-  backdrop-filter: blur(10px);
-}
-.pagination-wrapper {
-  overflow-x: auto;
-}
-/* ==================== 经典灰白商品列表 ==================== */
-.sidebar,
-.toolbar,
-.pagination-wrapper {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  box-shadow: none;
-}
-.sidebar {
-  background: var(--hm-bg-surface);
-}
-.sidebar :deep(.el-tree-node__content) {
-  border: 1px solid transparent;
-}
-.sidebar :deep(.el-tree-node.is-current > .el-tree-node__content) {
-  border-color: var(--hm-primary-border);
-  background: var(--hm-primary-soft);
-  box-shadow: none;
-}
-.sidebar-mark {
-  color: var(--hm-primary);
 }
 </style>

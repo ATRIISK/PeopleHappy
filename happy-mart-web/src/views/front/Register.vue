@@ -197,8 +197,8 @@ async function handleRegister() {
   box-sizing: border-box;
   padding: 40px 20px;
   background:
-    radial-gradient(circle at 12% 18%, rgba(232, 80, 30, 0.1), transparent 30%),
-    radial-gradient(circle at 88% 82%, rgba(217, 153, 43, 0.12), transparent 32%),
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.1), transparent 30%),
+    radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.12), transparent 32%),
     var(--hm-bg-page);
   display: flex;
   justify-content: center;
@@ -225,7 +225,7 @@ async function handleRegister() {
   background:
     radial-gradient(circle at 90% 8%, rgba(255, 255, 255, 0.2) 0 72px, transparent 73px),
     radial-gradient(circle at 4% 96%, rgba(255, 255, 255, 0.1) 0 110px, transparent 111px),
-    linear-gradient(145deg, #f06b36 0%, var(--hm-primary) 52%, #c93f12 100%);
+    linear-gradient(145deg, #2563eb 0%, var(--hm-primary) 52%, #1d4ed8 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -248,7 +248,7 @@ async function handleRegister() {
   border-radius: 18px;
   background: var(--hm-white);
   color: var(--hm-primary);
-  box-shadow: 0 12px 24px rgba(116, 42, 13, 0.18);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
   display: grid;
   place-items: center;
   font-size: 30px;
@@ -343,7 +343,7 @@ async function handleRegister() {
   border: none;
   font-size: 16px;
   letter-spacing: 4px;
-  box-shadow: 0 8px 18px rgba(232, 80, 30, 0.22);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
 }
 
 /* 底部链接容器 */
@@ -464,8 +464,8 @@ async function handleRegister() {
 /* ==================== Codex 深色注册页收口 ==================== */
 .register-page {
   background:
-    radial-gradient(circle at 12% 18%, rgba(139, 233, 176, 0.1), transparent 30%),
-    radial-gradient(circle at 88% 82%, rgba(109, 200, 232, 0.07), transparent 32%),
+    radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.1), transparent 30%),
+    radial-gradient(circle at 88% 82%, rgba(96, 165, 250, 0.07), transparent 32%),
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     var(--hm-bg-page);
@@ -478,8 +478,8 @@ async function handleRegister() {
 }
 .register-brand {
   background:
-    radial-gradient(circle at 90% 8%, rgba(139, 233, 176, 0.16) 0 72px, transparent 73px),
-    radial-gradient(circle at 4% 96%, rgba(109, 200, 232, 0.1) 0 110px, transparent 111px),
+    radial-gradient(circle at 90% 8%, rgba(96, 165, 250, 0.16) 0 72px, transparent 73px),
+    radial-gradient(circle at 4% 96%, rgba(96, 165, 250, 0.1) 0 110px, transparent 111px),
     linear-gradient(145deg, #0a0d10 0%, #11161b 52%, #090b0e 100%);
   border-right: 1px solid var(--hm-ink-100);
 }
@@ -487,27 +487,27 @@ async function handleRegister() {
   background: var(--hm-ink-050);
   color: var(--hm-primary);
   border: 1px solid var(--hm-primary-border);
-  box-shadow: 0 0 30px rgba(139, 233, 176, 0.14);
+  box-shadow: 0 0 30px rgba(96, 165, 250, 0.14);
 }
 .register-submit {
   color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(139, 233, 176, 0.18);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.18);
 }
 /* ==================== 经典灰白注册页 ==================== */
 .register-page {
   background:
-    radial-gradient(circle at 12% 18%, rgba(217, 79, 43, 0.06), transparent 30%),
-    linear-gradient(180deg, #fafafa, #f3f3f4);
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.06), transparent 30%),
+    linear-gradient(180deg, #f8fafc, #f1f5f9);
 }
 .register-card {
   background: var(--hm-bg-surface);
   border-color: var(--hm-ink-100);
-  box-shadow: 0 18px 50px rgba(31, 35, 40, 0.1);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
 }
 .register-brand {
   background:
-    radial-gradient(circle at 90% 8%, rgba(217, 79, 43, 0.12) 0 72px, transparent 73px),
-    linear-gradient(145deg, #fff8f5 0%, #fffdfc 55%, #f6f6f6 100%);
+    radial-gradient(circle at 90% 8%, rgba(37, 99, 235, 0.12) 0 72px, transparent 73px),
+    linear-gradient(145deg, #f8fafc 0%, #ffffff 55%, #f6f6f6 100%);
   border-right: 1px solid var(--hm-ink-100);
   color: var(--hm-ink-900);
 }
@@ -515,7 +515,7 @@ async function handleRegister() {
   background: var(--hm-primary);
   color: var(--hm-on-primary);
   border: 1px solid var(--hm-primary);
-  box-shadow: 0 6px 16px rgba(217, 79, 43, 0.16);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
 }
 .register-title {
   color: var(--hm-ink-900);
@@ -528,10 +528,68 @@ async function handleRegister() {
   background: var(--hm-primary);
   border-color: var(--hm-primary);
   color: var(--hm-on-primary);
-  box-shadow: 0 4px 12px rgba(217, 79, 43, 0.18);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
 }
 .register-submit:hover {
   background: var(--hm-primary-hover);
   border-color: var(--hm-primary-hover);
+}
+/* ==================== 冷调石板登录页（当前生效） ==================== */
+.login-page,
+.register-page {
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(37, 99, 235, 0.07), transparent 60%),
+    linear-gradient(180deg, #f8fafc, #f1f5f9);
+}
+.login-card,
+.register-card {
+  background: var(--hm-bg-surface);
+  border: 1px solid var(--hm-ink-200);
+  box-shadow: 0 24px 60px -22px rgba(15, 23, 42, 0.22);
+}
+.login-brand,
+.register-brand {
+  background:
+    radial-gradient(700px 320px at 92% 4%, rgba(37, 99, 235, 0.32), transparent 62%),
+    linear-gradient(145deg, #0b1120 0%, #121c31 52%, #0d1526 100%);
+  border-right: 1px solid var(--hm-ink-800);
+  color: #ffffff;
+}
+.brand-mark,
+.register-brand .brand-mark {
+  background: #ffffff;
+  color: var(--hm-ink-900);
+  border: none;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.6);
+}
+.login-title,
+.register-title {
+  color: #ffffff;
+}
+.brand-desc,
+.brand-points,
+.register-brand .brand-desc {
+  color: #94a3b8;
+}
+.brand-badge,
+.register-brand .brand-badge {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+}
+.login-submit,
+.register-submit {
+  background: var(--hm-ink-900);
+  border-color: var(--hm-ink-900);
+  color: var(--hm-on-primary);
+  box-shadow: none;
+  border-radius: var(--hm-radius-md);
+  height: 42px;
+  font-weight: var(--hm-fw-bold);
+}
+.login-submit:hover,
+.register-submit:hover {
+  background: var(--hm-ink-800);
+  border-color: var(--hm-ink-800);
 }
 </style>

@@ -398,7 +398,7 @@ onMounted(() => {
 .status-tabs :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
   background: var(--hm-primary);
   color: var(--hm-white);
-  box-shadow: 0 4px 10px rgba(232, 80, 30, 0.18) !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18) !important;
 }
 
 .status-tabs :deep(.el-radio-button:first-child .el-radio-button__inner),
@@ -598,7 +598,7 @@ onMounted(() => {
 .order-footer-right :deep(.pay-order-btn) {
   padding-left: 24px;
   padding-right: 24px;
-  box-shadow: 0 5px 12px rgba(232, 80, 30, 0.18);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
 }
 
 /* ==================== 分页 ==================== */
@@ -728,7 +728,7 @@ onMounted(() => {
 }
 .order-card {
   background:
-    linear-gradient(180deg, rgba(139, 233, 176, 0.025), transparent 26%),
+    linear-gradient(180deg, rgba(96, 165, 250, 0.025), transparent 26%),
     var(--hm-bg-surface);
   box-shadow: none;
 }
@@ -769,7 +769,7 @@ onMounted(() => {
 }
 .order-footer :deep(.el-button--primary) {
   color: var(--hm-on-primary);
-  box-shadow: 0 5px 16px rgba(139, 233, 176, 0.16);
+  box-shadow: 0 5px 16px rgba(96, 165, 250, 0.16);
 }
 /* ==================== 经典灰白订单列表 ==================== */
 .order-list-page,
@@ -785,7 +785,7 @@ onMounted(() => {
 }
 .order-card:hover {
   border-color: var(--hm-ink-200);
-  box-shadow: 0 8px 20px rgba(31, 35, 40, 0.07);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
 }
 .order-header,
 .order-items,

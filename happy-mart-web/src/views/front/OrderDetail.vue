@@ -693,7 +693,7 @@ function goBack() {
 .addr-select-item.is-active {
   border-color: var(--hm-primary);
   background: var(--hm-primary-soft);
-  box-shadow: 0 0 0 2px rgba(232, 80, 30, 0.08);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
 }
 
 .addr-select-item :deep(.el-radio) {
@@ -879,7 +879,7 @@ function goBack() {
 }
 .order-header {
   background:
-    radial-gradient(circle at 100% 0, rgba(139, 233, 176, 0.08), transparent 34%),
+    radial-gradient(circle at 100% 0, rgba(96, 165, 250, 0.08), transparent 34%),
     var(--hm-bg-surface);
   box-shadow: none;
 }
@@ -907,7 +907,7 @@ function goBack() {
   color: var(--hm-accent);
 }
 .countdown-tip {
-  border-color: rgba(240, 184, 110, 0.28);
+  border-color: rgba(96, 165, 250, 0.28);
   background: var(--hm-warning-soft);
 }
 .countdown-tip strong {
@@ -918,7 +918,7 @@ function goBack() {
 }
 .action-bar :deep(.el-button--primary) {
   color: var(--hm-on-primary);
-  box-shadow: 0 6px 18px rgba(139, 233, 176, 0.16);
+  box-shadow: 0 6px 18px rgba(96, 165, 250, 0.16);
 }
 /* ==================== 经典灰白订单详情 ==================== */
 .order-header,
@@ -959,7 +959,7 @@ function goBack() {
   color: var(--hm-primary);
 }
 .countdown-tip {
-  border-color: #f0d8bd;
+  border-color: #fde68a;
   background: var(--hm-warning-soft);
 }
 .countdown-tip strong {

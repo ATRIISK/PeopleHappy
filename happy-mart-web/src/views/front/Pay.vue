@@ -265,7 +265,7 @@ async function fetchQrCode() {
       width: 280,
       margin: 2,
       color: {
-        dark: '#241d17',   // 深色码点
+        dark: '#0f172a',   // 深色码点
         light: '#ffffff'    // 白色背景
       }
     })
@@ -459,7 +459,7 @@ function goShopping() {
   position: absolute;
   inset: 0 0 auto;
   height: 5px;
-  background: linear-gradient(90deg, var(--hm-primary), #f29a57, var(--hm-primary));
+  background: linear-gradient(90deg, var(--hm-primary), #60a5fa, var(--hm-primary));
 }
 
 .pay-eyebrow {
@@ -499,7 +499,7 @@ function goShopping() {
   border: 1px solid var(--hm-primary-border);
   border-radius: var(--hm-radius-lg);
   background:
-    radial-gradient(circle at 100% 0, rgba(232, 80, 30, 0.08), transparent 42%),
+    radial-gradient(circle at 100% 0, rgba(37, 99, 235, 0.08), transparent 42%),
     var(--hm-ink-050);
   display: flex;
   justify-content: center;
@@ -512,7 +512,7 @@ function goShopping() {
   border: 1px solid var(--hm-ink-100);
   border-radius: var(--hm-radius-lg);
   background: var(--hm-white);
-  box-shadow: 0 10px 24px rgba(90, 50, 20, 0.12);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
 }
 
 .qr-image {
@@ -778,7 +778,7 @@ function goShopping() {
 /* ==================== Codex 深色支付页收口 ==================== */
 .pay-page {
   background:
-    radial-gradient(circle at 50% 0, rgba(139, 233, 176, 0.07), transparent 30%),
+    radial-gradient(circle at 50% 0, rgba(96, 165, 250, 0.07), transparent 30%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
@@ -801,7 +801,7 @@ function goShopping() {
 }
 .qr-image-wrapper {
   padding: 12px;
-  background: #f2f4f7;
+  background: #f4f6f9;
 }
 .info-row {
   border-color: var(--hm-ink-100);
@@ -811,7 +811,7 @@ function goShopping() {
 }
 .pay-actions :deep(.el-button--primary) {
   color: var(--hm-on-primary);
-  box-shadow: 0 6px 20px rgba(139, 233, 176, 0.16);
+  box-shadow: 0 6px 20px rgba(96, 165, 250, 0.16);
 }
 /* ==================== 经典灰白支付页 ==================== */
 .pay-page {
@@ -820,7 +820,7 @@ function goShopping() {
 .pay-card {
   background: var(--hm-bg-surface);
   border-color: var(--hm-ink-100);
-  box-shadow: 0 18px 46px rgba(31, 35, 40, 0.1);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.1);
 }
 .pay-header {
   border-color: var(--hm-ink-100);

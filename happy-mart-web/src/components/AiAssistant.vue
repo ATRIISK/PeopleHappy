@@ -11,7 +11,7 @@
  * 与原版差异：
  *   1. 去掉"未登录拦截"——商城 AI 接口对游客开放；
  *   2. sources 由"文字链接"改为"商品卡片"（图片+名称+价格，点击跳详情）；
- *   3. 样式从参考项目的 CSS 变量改为商城自己的色值（深色主题 #1a1a2e）。
+ *   3. 样式从参考项目的 CSS 变量改为商城自己的设计系统令牌。
  *
  * 会话记忆说明：聊天历史由本组件（前端）自持，每次请求是"无状态"的，
  * 后端不做跨会话记忆——因为接口是公开的，全局内存记忆会让不同游客互相串对话上下文。
@@ -189,34 +189,47 @@ const handleKeydown = (e) => {
   z-index: 2000; /* 盖过所有页面内容（顶栏 sticky z-index 1000） */
 }
 
-/* ==================== 悬浮按钮 ==================== */
+/* ==================== 悬浮按钮：深石板 + 钴蓝光环 ==================== */
 .fab {
-  width: 56px;
-  height: 56px;
+  position: relative;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   border: none;
-  background: #1a1a2e; /* 与商城深色顶栏同色 */
+  background: var(--hm-ink-900);
   color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(26, 26, 46, 0.35);
-  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
 }
-
+.fab::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--hm-accent-border);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.25s, inset 0.25s;
+}
 .fab:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 24px rgba(26, 26, 46, 0.45);
+  background: var(--hm-ink-800);
+  box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.55);
 }
-
+.fab:hover::after {
+  opacity: 1;
+  inset: -7px;
+}
 .fab.active {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
-
 .fab-icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 /* ==================== 对话面板 ==================== */
@@ -224,12 +237,12 @@ const handleKeydown = (e) => {
   position: absolute;
   right: 0;
   bottom: 72px;
-  width: 360px;
-  max-height: 520px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-  border: 1px solid #e5e5e5;
+  width: 372px;
+  max-height: 540px;
+  background: var(--hm-bg-surface);
+  border-radius: var(--hm-radius-xl);
+  box-shadow: var(--hm-shadow-lg);
+  border: 1px solid var(--hm-ink-200);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -241,46 +254,45 @@ const handleKeydown = (e) => {
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  background: #f7f7f9;
-  border-bottom: 1px solid #eee;
+  background: var(--hm-ink-900);
+  border-bottom: 1px solid var(--hm-ink-800);
 }
 
 .panel-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a2e;
+  font-size: var(--hm-font-md);
+  font-weight: var(--hm-fw-bold);
+  letter-spacing: 0.2px;
+  color: #ffffff;
 }
 
 .panel-title .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #67c23a; /* 绿色"在线"点 */
-  box-shadow: 0 0 0 3px rgba(103, 194, 58, 0.2);
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
 }
 
 .close-btn {
   width: 28px;
   height: 28px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--hm-radius-sm);
   background: transparent;
-  color: #999;
+  color: #94a3b8;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
 }
-
 .close-btn:hover {
-  background: #e8e8ea;
-  color: #333;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
-
 .close-icon {
   width: 16px;
   height: 16px;
@@ -289,12 +301,12 @@ const handleKeydown = (e) => {
 /* ==================== 消息列表 ==================== */
 .message-list {
   flex: 1;
-  padding: 16px;
+  padding: 18px 16px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background: #fafafa;
+  background: var(--hm-bg-subtle);
 }
 
 .message {
@@ -311,31 +323,30 @@ const handleKeydown = (e) => {
 .avatar {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: #eee;
-  color: #666;
+  background: var(--hm-bg-surface);
+  border: 1px solid var(--hm-ink-200);
+  color: var(--hm-ink-500);
 }
-
 .message.assistant .avatar {
-  background: #1a1a2e;
-  color: #fff;
+  background: var(--hm-accent-soft);
+  border-color: var(--hm-accent-border);
+  color: var(--hm-accent);
 }
-
 .user-emoji {
-  font-size: 16px;
+  font-size: 15px;
 }
-
 .avatar-icon {
   width: 16px;
   height: 16px;
 }
 
 .msg-body {
-  max-width: 240px;
+  max-width: 258px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -344,25 +355,23 @@ const handleKeydown = (e) => {
 /* 气泡 */
 .bubble {
   padding: 10px 14px;
-  border-radius: 16px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #333;
-  background: #fff;
-  border: 1px solid #eee;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  font-size: var(--hm-font-base);
+  line-height: 1.6;
+  color: var(--hm-ink-700);
+  background: var(--hm-bg-surface);
+  border: 1px solid var(--hm-ink-200);
   word-break: break-word;
   white-space: pre-wrap; /* 保留 AI 回答里的换行 */
 }
 
 .message.user .bubble {
-  background: #1a1a2e;
-  color: #fff;
-  border: none;
+  background: var(--hm-ink-900);
+  color: #ffffff;
+  border-color: var(--hm-ink-900);
+  border-bottom-left-radius: 14px;
   border-bottom-right-radius: 4px;
-}
-
-.message.assistant .bubble {
-  border-bottom-left-radius: 4px;
 }
 
 /* ==================== 参考商品卡片 ==================== */
@@ -374,7 +383,8 @@ const handleKeydown = (e) => {
 
 .sources-label {
   font-size: 11px;
-  color: #999;
+  color: var(--hm-ink-400);
+  letter-spacing: 1px;
   margin-left: 2px;
 }
 
@@ -383,25 +393,24 @@ const handleKeydown = (e) => {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--hm-ink-200);
+  border-radius: var(--hm-radius-md);
+  background: var(--hm-bg-surface);
   cursor: pointer;
   transition: all 0.2s;
 }
-
 .source-card:hover {
-  border-color: #1a1a2e;
-  box-shadow: 0 2px 8px rgba(26, 26, 46, 0.1);
+  border-color: var(--hm-accent-border);
+  background: var(--hm-accent-soft);
 }
 
 .source-img {
   width: 44px;
   height: 44px;
-  border-radius: 6px;
+  border-radius: 9px;
   object-fit: cover;
   flex-shrink: 0;
-  background: #f5f5f5;
+  background: var(--hm-ink-050);
 }
 
 .source-info {
@@ -409,17 +418,18 @@ const handleKeydown = (e) => {
 }
 
 .source-title {
-  font-size: 13px;
-  color: #333;
+  font-size: var(--hm-font-sm);
+  color: var(--hm-ink-800);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .source-price {
-  font-size: 14px;
-  color: #e64340; /* 电商价格红 */
-  font-weight: 600;
+  font-size: var(--hm-font-base);
+  color: var(--hm-ink-900);
+  font-weight: var(--hm-fw-bold);
+  font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
 
@@ -429,38 +439,38 @@ const handleKeydown = (e) => {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-top: 1px solid #eee;
-  background: #fff;
+  border-top: 1px solid var(--hm-ink-200);
+  background: var(--hm-bg-surface);
 }
 
 .message-input {
   flex: 1;
-  height: 40px;
+  height: 38px;
   padding: 0 14px;
-  border: 1px solid #d9d9d9;
-  border-radius: 20px;
-  background: #fff;
-  color: #333;
+  border: 1px solid var(--hm-ink-200);
+  border-radius: var(--hm-radius-md);
+  background: var(--hm-bg-subtle);
+  color: var(--hm-ink-900);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hm-font-base);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
-
 .message-input::placeholder {
-  color: #bbb;
+  color: var(--hm-ink-400);
 }
-
 .message-input:focus {
-  border-color: #1a1a2e;
+  border-color: var(--hm-accent);
+  background: var(--hm-bg-surface);
+  box-shadow: 0 0 0 3px var(--hm-accent-soft);
 }
 
 .send-btn {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border: none;
-  border-radius: 50%;
-  background: #1a1a2e;
+  border-radius: var(--hm-radius-md);
+  background: var(--hm-ink-900);
   color: #fff;
   cursor: pointer;
   display: flex;
@@ -469,20 +479,17 @@ const handleKeydown = (e) => {
   transition: all 0.2s;
   flex-shrink: 0;
 }
-
 .send-btn:hover:not(:disabled) {
-  background: #2a2a4a;
-  transform: scale(1.05);
+  background: var(--hm-accent);
+  transform: translateY(-1px);
 }
-
 .send-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
-
 .send-icon {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 /* ==================== 打字动画 ==================== */
@@ -491,15 +498,13 @@ const handleKeydown = (e) => {
   align-items: center;
   gap: 4px;
 }
-
 .typing-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #aaa;
+  background: var(--hm-ink-300);
   animation: typingBounce 1.2s ease-in-out infinite;
 }
-
 .typing-dot:nth-child(2) { animation-delay: 0.15s; }
 .typing-dot:nth-child(3) { animation-delay: 0.3s; }
 
@@ -513,11 +518,10 @@ const handleKeydown = (e) => {
 .panel-leave-active {
   transition: transform 0.3s, opacity 0.25s;
 }
-
 .panel-enter-from,
 .panel-leave-to {
   opacity: 0;
-  transform: scale(0.9) translateY(10px);
+  transform: scale(0.92) translateY(10px);
 }
 
 /* ==================== 移动端适配 ==================== */
@@ -526,341 +530,17 @@ const handleKeydown = (e) => {
     right: 16px;
     bottom: 16px;
   }
-
-  .panel {
-    width: calc(100vw - 32px);
-    right: 0;
-    bottom: 68px;
-    max-height: 70vh;
-  }
-}
-
-/* ==================== 暖橙市集视觉 ==================== */
-.fab {
-  width: 58px;
-  height: 58px;
-  background: var(--hm-primary);
-  box-shadow: 0 10px 26px rgba(232, 80, 30, 0.32);
-}
-.fab::after {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border: 1px solid var(--hm-primary-border);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.fab:hover {
-  background: var(--hm-primary-hover);
-  box-shadow: 0 14px 30px rgba(232, 80, 30, 0.38);
-}
-.panel {
-  bottom: 76px;
-  width: 380px;
-  max-height: 560px;
-  border: 1px solid var(--hm-ink-200);
-  border-radius: var(--hm-radius-xl);
-  background: var(--hm-white);
-  box-shadow: 0 24px 60px rgba(67, 40, 20, 0.2);
-}
-.panel-header {
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--hm-ink-100);
-  background: linear-gradient(110deg, #fdeee5, #fff9f3);
-}
-.panel-title {
-  color: var(--hm-ink-900);
-  font-size: var(--hm-font-md);
-  letter-spacing: 0.5px;
-}
-.panel-title .dot {
-  background: var(--hm-success);
-  box-shadow: 0 0 0 3px var(--hm-success-soft);
-}
-.close-btn {
-  color: var(--hm-ink-400);
-}
-.close-btn:hover {
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-}
-.message-list {
-  padding: 18px 16px;
-  background: var(--hm-bg-page);
-}
-.avatar {
-  border-radius: 10px;
-  background: var(--hm-white);
-  color: var(--hm-ink-500);
-}
-.message.assistant .avatar {
-  background: var(--hm-primary);
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(232, 80, 30, 0.18);
-}
-.msg-body {
-  max-width: 258px;
-}
-.bubble {
-  border: 1px solid var(--hm-ink-100);
-  border-radius: 14px;
-  background: var(--hm-white);
-  color: var(--hm-ink-700);
-  box-shadow: 0 2px 5px rgba(90, 50, 20, 0.03);
-}
-.message.user .bubble {
-  border-bottom-right-radius: 4px;
-  background: var(--hm-ink-900);
-  color: #fff;
-}
-.message.assistant .bubble {
-  border-bottom-left-radius: 4px;
-}
-.sources-label {
-  color: var(--hm-ink-400);
-  letter-spacing: 1px;
-}
-.source-card {
-  border: 1px solid var(--hm-ink-100);
-  border-radius: var(--hm-radius-md);
-  background: var(--hm-white);
-}
-.source-card:hover {
-  border-color: var(--hm-primary-border);
-  background: var(--hm-primary-soft);
-  box-shadow: var(--hm-shadow-sm);
-}
-.source-img {
-  border-radius: 9px;
-  background: var(--hm-ink-050);
-}
-.source-title {
-  color: var(--hm-ink-800);
-}
-.source-price {
-  color: var(--hm-primary);
-  font-variant-numeric: tabular-nums;
-}
-.panel-footer {
-  padding: 12px 14px;
-  border-top: 1px solid var(--hm-ink-100);
-  background: var(--hm-white);
-}
-.message-input {
-  border: 1px solid var(--hm-ink-200);
-  background: var(--hm-ink-050);
-  color: var(--hm-ink-800);
-}
-.message-input::placeholder {
-  color: var(--hm-ink-400);
-}
-.message-input:focus {
-  border-color: var(--hm-primary);
-  background: var(--hm-white);
-  box-shadow: 0 0 0 3px var(--hm-primary-soft);
-}
-.send-btn {
-  background: var(--hm-primary);
-}
-.send-btn:hover:not(:disabled) {
-  background: var(--hm-primary-hover);
-}
-.typing-dot {
-  background: var(--hm-primary-border);
-}
-
-@media (max-width: 480px) {
   .fab {
-    width: 54px;
-    height: 54px;
+    width: 50px;
+    height: 50px;
   }
   .panel {
     width: calc(100vw - 32px);
-    bottom: 70px;
+    bottom: 66px;
     max-height: 70vh;
   }
   .msg-body {
     max-width: calc(100vw - 130px);
   }
-}
-
-/* ==================== Codex 深色助手收口 ==================== */
-.fab {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  box-shadow: 0 10px 30px rgba(139, 233, 176, 0.24);
-}
-.fab::after {
-  border-color: var(--hm-primary-border);
-  box-shadow: 0 0 24px rgba(139, 233, 176, 0.12);
-}
-.fab:hover {
-  background: var(--hm-primary-hover);
-  box-shadow: 0 14px 36px rgba(139, 233, 176, 0.3);
-}
-.panel {
-  background: rgba(17, 19, 24, 0.97);
-  border-color: var(--hm-ink-100);
-  box-shadow: 0 26px 72px rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(20px);
-}
-.panel-header {
-  background:
-    radial-gradient(circle at 100% 0, rgba(139, 233, 176, 0.1), transparent 42%),
-    var(--hm-bg-subtle);
-  border-bottom-color: var(--hm-ink-100);
-}
-.panel-title {
-  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Microsoft YaHei', monospace;
-  letter-spacing: 0.8px;
-}
-.close-btn:hover {
-  background: var(--hm-primary-soft);
-  color: var(--hm-primary);
-}
-.message-list {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    var(--hm-bg-page);
-  background-size: 24px 24px;
-}
-.avatar {
-  background: var(--hm-ink-050);
-  color: var(--hm-ink-500);
-  border: 1px solid var(--hm-ink-100);
-}
-.message.assistant .avatar {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  box-shadow: 0 4px 14px rgba(139, 233, 176, 0.18);
-}
-.bubble {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  color: var(--hm-ink-700);
-  box-shadow: none;
-}
-.message.user .bubble {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.source-card {
-  background: var(--hm-bg-subtle);
-  border-color: var(--hm-ink-100);
-}
-.source-card:hover {
-  background: var(--hm-primary-soft);
-}
-.source-price {
-  color: var(--hm-accent);
-}
-.panel-footer {
-  background: var(--hm-bg-subtle);
-  border-top-color: var(--hm-ink-100);
-}
-.message-input {
-  background: var(--hm-ink-050);
-  border-color: var(--hm-ink-100);
-  color: var(--hm-ink-900);
-}
-.message-input:focus {
-  background: var(--hm-ink-050);
-  border-color: var(--hm-primary);
-  box-shadow: 0 0 0 3px var(--hm-primary-soft);
-}
-.send-btn {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.send-btn:hover:not(:disabled) {
-  background: var(--hm-primary-hover);
-}
-/* ==================== 经典灰白助手 ==================== */
-.fab {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(217, 79, 43, 0.24);
-}
-.fab::after {
-  border-color: var(--hm-primary-border);
-  box-shadow: none;
-}
-.fab:hover {
-  background: var(--hm-primary-hover);
-  box-shadow: 0 12px 28px rgba(217, 79, 43, 0.28);
-}
-.panel {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: var(--hm-ink-100);
-  box-shadow: 0 20px 48px rgba(31, 35, 40, 0.16);
-  backdrop-filter: blur(14px);
-}
-.panel-header {
-  background: var(--hm-bg-subtle);
-  border-bottom-color: var(--hm-ink-100);
-}
-.panel-title {
-  color: var(--hm-ink-900);
-}
-.close-btn:hover {
-  background: var(--hm-bg-subtle);
-  color: var(--hm-ink-900);
-}
-.message-list {
-  background: var(--hm-bg-subtle);
-  background-image: none;
-}
-.avatar {
-  background: var(--hm-bg-surface);
-  color: var(--hm-ink-500);
-  border-color: var(--hm-ink-100);
-}
-.message.assistant .avatar {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-  box-shadow: none;
-}
-.bubble {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-  color: var(--hm-ink-700);
-  box-shadow: none;
-}
-.message.user .bubble {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.source-card {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-ink-100);
-}
-.source-card:hover {
-  background: var(--hm-primary-soft);
-  border-color: var(--hm-primary-border);
-}
-.source-price {
-  color: var(--hm-primary);
-}
-.panel-footer {
-  background: var(--hm-bg-surface);
-  border-top-color: var(--hm-ink-100);
-}
-.message-input {
-  background: var(--hm-bg-subtle);
-  border-color: var(--hm-ink-100);
-  color: var(--hm-ink-900);
-}
-.message-input:focus {
-  background: var(--hm-bg-surface);
-  border-color: var(--hm-primary);
-  box-shadow: 0 0 0 3px var(--hm-primary-soft);
-}
-.send-btn {
-  background: var(--hm-primary);
-  color: var(--hm-on-primary);
-}
-.send-btn:hover:not(:disabled) {
-  background: var(--hm-primary-hover);
 }
 </style>

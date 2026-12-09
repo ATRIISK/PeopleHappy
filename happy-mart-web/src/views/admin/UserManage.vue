@@ -530,7 +530,7 @@ onMounted(() => {
 }
 .filter-card {
   background:
-    linear-gradient(110deg, rgba(139, 233, 176, 0.04), transparent 46%),
+    linear-gradient(110deg, rgba(96, 165, 250, 0.04), transparent 46%),
     var(--hm-bg-surface);
 }
 .search-input :deep(.el-input__wrapper) {

@@ -495,8 +495,8 @@ onMounted(() => {
   left: 14px;
   padding: 5px 12px;
   border-radius: var(--hm-radius-pill);
-  background: rgba(36, 29, 23, 0.82);
-  color: #ffd9a8;
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
   font-size: var(--hm-font-xs);
   letter-spacing: 1px;
 }
@@ -561,16 +561,16 @@ onMounted(() => {
   margin-bottom: var(--hm-space-5);
   padding: var(--hm-space-4) var(--hm-space-5);
   overflow: hidden;
-  border: 1px solid #f6ddcd;
+  border: 1px solid #bfdbfe;
   border-radius: var(--hm-radius-lg);
-  background: linear-gradient(110deg, #fdeee5, #fdf7f0);
+  background: linear-gradient(110deg, #eff6ff, #eff6ff);
 }
 .price-block::after {
   content: 'SALE';
   position: absolute;
   right: 16px;
   bottom: -14px;
-  color: rgba(232, 80, 30, 0.07);
+  color: rgba(37, 99, 235, 0.07);
   font-size: 68px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -668,7 +668,7 @@ onMounted(() => {
 .action-row :deep(.add-cart-btn.el-button) {
   border-color: var(--hm-primary);
   background: var(--hm-primary);
-  box-shadow: 0 8px 20px rgba(232, 80, 30, 0.2);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
 }
 .action-row :deep(.add-cart-btn.el-button:hover) {
   border-color: var(--hm-primary-hover);
@@ -813,7 +813,7 @@ onMounted(() => {
 }
 .product-main {
   background:
-    radial-gradient(circle at 8% 0%, rgba(139, 233, 176, 0.04), transparent 24%),
+    radial-gradient(circle at 8% 0%, rgba(96, 165, 250, 0.04), transparent 24%),
     var(--hm-bg-surface);
 }
 .main-image-wrapper {
@@ -825,18 +825,18 @@ onMounted(() => {
 }
 .image-badge {
   border: 1px solid var(--hm-primary-border);
-  background: rgba(5, 6, 8, 0.86);
+  background: rgba(15, 23, 42, 0.86);
   color: var(--hm-primary);
   backdrop-filter: blur(10px);
 }
 .price-block {
-  border-color: rgba(240, 184, 110, 0.24);
+  border-color: rgba(96, 165, 250, 0.24);
   background:
-    radial-gradient(circle at 100% 100%, rgba(240, 184, 110, 0.1), transparent 34%),
-    linear-gradient(115deg, rgba(240, 184, 110, 0.08), rgba(17, 19, 24, 0.96));
+    radial-gradient(circle at 100% 100%, rgba(96, 165, 250, 0.1), transparent 34%),
+    linear-gradient(115deg, rgba(96, 165, 250, 0.08), rgba(15, 23, 42, 0.96));
 }
 .price-block::after {
-  color: rgba(240, 184, 110, 0.06);
+  color: rgba(96, 165, 250, 0.06);
 }
 .current-price {
   color: var(--hm-accent);
@@ -849,7 +849,7 @@ onMounted(() => {
   border-color: var(--hm-primary);
   background: var(--hm-primary);
   color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(139, 233, 176, 0.2);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.2);
 }
 .action-row :deep(.add-cart-btn.el-button:hover) {
   border-color: var(--hm-primary-hover);
@@ -860,7 +860,7 @@ onMounted(() => {
   border-color: var(--hm-accent);
   background: var(--hm-accent);
   color: var(--hm-on-primary);
-  box-shadow: 0 8px 24px rgba(240, 184, 110, 0.16);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.16);
 }
 .action-row :deep(.buy-now-btn.el-button:hover) {
   border-color: var(--hm-accent-hover);
@@ -898,10 +898,10 @@ onMounted(() => {
 }
 .price-block {
   border-color: var(--hm-primary-border);
-  background: linear-gradient(115deg, var(--hm-primary-soft), #fffdfc);
+  background: linear-gradient(115deg, var(--hm-primary-soft), #ffffff);
 }
 .price-block::after {
-  color: rgba(217, 79, 43, 0.06);
+  color: rgba(37, 99, 235, 0.06);
 }
 .current-price {
   color: var(--hm-primary);
@@ -918,14 +918,14 @@ onMounted(() => {
 }
 .action-row :deep(.add-cart-btn.el-button:hover) {
   border-color: var(--hm-primary);
-  background: #ffe7df;
+  background: #dbeafe;
   color: var(--hm-primary);
 }
 .action-row :deep(.buy-now-btn.el-button) {
   border-color: var(--hm-primary);
   background: var(--hm-primary);
   color: var(--hm-on-primary);
-  box-shadow: 0 4px 12px rgba(217, 79, 43, 0.18);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
 }
 .action-row :deep(.buy-now-btn.el-button:hover) {
   border-color: var(--hm-primary-hover);
@@ -938,5 +938,163 @@ onMounted(() => {
 }
 .detail-tabs :deep(.el-tabs--border-card > .el-tabs__content) {
   background: var(--hm-bg-surface);
+}
+/* ==================== 冷调石板详情页（当前生效） ==================== */
+.product-main {
+  border: 1px solid var(--hm-ink-200);
+  border-radius: var(--hm-radius-xl);
+  box-shadow: var(--hm-shadow-sm);
+}
+.main-image-wrapper {
+  border-color: var(--hm-ink-200);
+  background: var(--hm-bg-subtle);
+}
+.image-badge {
+  border: none;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+.thumbnail-item {
+  border-radius: var(--hm-radius-md);
+  border-color: transparent;
+  background: var(--hm-bg-subtle);
+}
+.thumbnail-item:hover {
+  border-color: var(--hm-ink-300);
+}
+.thumbnail-item.active {
+  border-color: var(--hm-accent);
+  box-shadow: 0 0 0 3px var(--hm-accent-soft);
+}
+.category-eyebrow {
+  color: var(--hm-accent);
+  letter-spacing: 2px;
+}
+.product-name {
+  letter-spacing: -0.3px;
+}
+.price-block {
+  border: 1px solid var(--hm-ink-200);
+  background: linear-gradient(115deg, #f8fafc 0%, #ffffff 60%);
+}
+.price-block::after {
+  color: rgba(15, 23, 42, 0.04);
+}
+.current-price {
+  color: var(--hm-ink-900);
+  letter-spacing: -0.5px;
+}
+.action-row .el-button {
+  border-radius: var(--hm-radius-md);
+  height: 46px;
+  font-weight: var(--hm-fw-bold);
+}
+.action-row :deep(.add-cart-btn.el-button) {
+  border-color: var(--hm-accent-border);
+  background: var(--hm-accent-soft);
+  color: var(--hm-accent);
+  box-shadow: none;
+}
+.action-row :deep(.add-cart-btn.el-button:hover) {
+  border-color: var(--hm-accent);
+  background: #dbeafe;
+  color: var(--hm-accent-hover);
+}
+.action-row :deep(.buy-now-btn.el-button) {
+  border-color: var(--hm-ink-900);
+  background: var(--hm-ink-900);
+  color: var(--hm-on-primary);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.5);
+}
+.action-row :deep(.buy-now-btn.el-button:hover) {
+  border-color: var(--hm-ink-800);
+  background: var(--hm-ink-800);
+  color: var(--hm-on-primary);
+}
+.detail-tabs :deep(.el-tabs--border-card) {
+  border-color: var(--hm-ink-200);
+}
+.detail-tabs :deep(.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active) {
+  color: var(--hm-ink-900);
+}
+/* ==================== 冷调石板详情页（当前生效） ==================== */
+.product-main {
+  border: 1px solid var(--hm-ink-200);
+  border-radius: var(--hm-radius-xl);
+  box-shadow: var(--hm-shadow-sm);
+}
+.main-image-wrapper {
+  border-color: var(--hm-ink-200);
+  background: var(--hm-bg-subtle);
+}
+.image-badge {
+  border: none;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+.thumbnail-item {
+  border-radius: var(--hm-radius-md);
+  border-color: transparent;
+  background: var(--hm-bg-subtle);
+}
+.thumbnail-item:hover {
+  border-color: var(--hm-ink-300);
+}
+.thumbnail-item.active {
+  border-color: var(--hm-accent);
+  box-shadow: 0 0 0 3px var(--hm-accent-soft);
+}
+.category-eyebrow {
+  color: var(--hm-accent);
+  letter-spacing: 2px;
+}
+.product-name {
+  letter-spacing: -0.3px;
+}
+.price-block {
+  border: 1px solid var(--hm-ink-200);
+  background: linear-gradient(115deg, #f8fafc 0%, #ffffff 60%);
+}
+.price-block::after {
+  color: rgba(15, 23, 42, 0.04);
+}
+.current-price {
+  color: var(--hm-ink-900);
+  letter-spacing: -0.5px;
+}
+.action-row .el-button {
+  border-radius: var(--hm-radius-md);
+  height: 46px;
+  font-weight: var(--hm-fw-bold);
+}
+.action-row :deep(.add-cart-btn.el-button) {
+  border-color: var(--hm-accent-border);
+  background: var(--hm-accent-soft);
+  color: var(--hm-accent);
+  box-shadow: none;
+}
+.action-row :deep(.add-cart-btn.el-button:hover) {
+  border-color: var(--hm-accent);
+  background: #dbeafe;
+  color: var(--hm-accent-hover);
+}
+.action-row :deep(.buy-now-btn.el-button) {
+  border-color: var(--hm-ink-900);
+  background: var(--hm-ink-900);
+  color: var(--hm-on-primary);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.5);
+}
+.action-row :deep(.buy-now-btn.el-button:hover) {
+  border-color: var(--hm-ink-800);
+  background: var(--hm-ink-800);
+  color: var(--hm-on-primary);
+}
+.detail-tabs :deep(.el-tabs--border-card) {
+  border-color: var(--hm-ink-200);
+}
+.detail-tabs :deep(.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active) {
+  color: var(--hm-ink-900);
 }
 </style>

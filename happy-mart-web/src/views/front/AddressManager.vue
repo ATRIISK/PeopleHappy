@@ -286,7 +286,7 @@ async function handleSetDefault(item) {
   height: 42px;
   padding: 0 20px;
   border-radius: var(--hm-radius-md);
-  box-shadow: 0 6px 14px rgba(232, 80, 30, 0.18);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
 }
 
 .loading-wrapper,
@@ -336,7 +336,7 @@ async function handleSetDefault(item) {
 .address-card.is-default {
   border-color: var(--hm-primary-border);
   background: linear-gradient(145deg, var(--hm-white) 55%, var(--hm-primary-soft));
-  box-shadow: 0 8px 22px rgba(232, 80, 30, 0.1);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.1);
 }
 
 .address-card.is-default::before {
@@ -487,7 +487,7 @@ async function handleSetDefault(item) {
 /* ==================== Codex 深色地址页收口 ==================== */
 .address-manager {
   background:
-    radial-gradient(circle at 12% 0, rgba(139, 233, 176, 0.055), transparent 28%),
+    radial-gradient(circle at 12% 0, rgba(96, 165, 250, 0.055), transparent 28%),
     transparent;
 }
 .address-card,
@@ -498,18 +498,18 @@ async function handleSetDefault(item) {
 }
 .address-card {
   background:
-    linear-gradient(145deg, var(--hm-bg-surface) 55%, rgba(139, 233, 176, 0.035));
+    linear-gradient(145deg, var(--hm-bg-surface) 55%, rgba(96, 165, 250, 0.035));
 }
 .address-card:hover {
   border-color: var(--hm-primary-border);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(139, 233, 176, 0.06);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(96, 165, 250, 0.06);
 }
 .address-actions {
   border-color: var(--hm-ink-100);
 }
 .add-address-btn {
   color: var(--hm-on-primary);
-  box-shadow: 0 6px 20px rgba(139, 233, 176, 0.16);
+  box-shadow: 0 6px 20px rgba(96, 165, 250, 0.16);
 }
 /* ==================== 经典灰白地址页 ==================== */
 .address-manager {
@@ -526,7 +526,7 @@ async function handleSetDefault(item) {
 }
 .address-card:hover {
   border-color: var(--hm-ink-200);
-  box-shadow: 0 8px 20px rgba(31, 35, 40, 0.07);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
 }
 .address-actions {
   border-color: var(--hm-ink-100);
